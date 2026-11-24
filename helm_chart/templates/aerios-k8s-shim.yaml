@@ -41,9 +41,23 @@ spec:
         - name: CLIENT_ID_CB
           value: "{{ .Values.EnvVar.client_id_cb }}"
         - name: CLIENT_SECRET_HLO
+          {{- if .Values.EnvVar.existingSecret.name }}
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.EnvVar.existingSecret.name }}
+              key: {{ .Values.EnvVar.existingSecret.keyHlo }}
+          {{- else }}
           value: "{{ .Values.EnvVar.client_secret_hlo }}"
+          {{- end }}
         - name: CLIENT_SECRET_CB
+          {{- if .Values.EnvVar.existingSecret.name }}
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.EnvVar.existingSecret.name }}
+              key: {{ .Values.EnvVar.existingSecret.keyCb }}
+          {{- else }}
           value: "{{ .Values.EnvVar.client_secret_cb }}"
+          {{- end }}
         - name: KEYCLOAK_URL
           value: "{{ .Values.EnvVar.keycloak_url }}"
         - name: REALM_OPENLDAP

@@ -30,6 +30,12 @@ EnvVar:
   client_secret_cb: "" # Client Secret for the Context Broker
   client_id_hlo: "HLO" # Client ID for the HLO
   client_secret_hlo: "" # Client secret for the HLO
+  # Optional: inject CLIENT_SECRET_HLO / CLIENT_SECRET_CB from an existing Secret via
+  # secretKeyRef. If name is empty, the plain client_secret_* values above are used.
+  existingSecret:
+    name: ""
+    keyHlo: "client-secret-hlo" # key for CLIENT_SECRET_HLO
+    keyCb: "client-secret-cb"   # key for CLIENT_SECRET_CB
   url: "http://orion-ld-broker.default.svc.cluster.local" # URL of the Context Broker
   port: "1026" # Port of the Context Broker
   secret_name: "wg-secret-keys"
